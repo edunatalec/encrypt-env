@@ -7,6 +7,8 @@ analyzer:
     # info by default, and the atelier pre-commit gate only reads error|warning
     sort_constructors_first: warning
     prefer_initializing_formals: warning
+  exclude:
+    - lib/src/version.dart
 
 linter:
   rules:
