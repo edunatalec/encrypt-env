@@ -4,9 +4,7 @@ description: >
   Protect sensitive data in Flutter/Dart apps with multi-layer XOR obfuscation
   or AES-256 encryption.
 version: 4.0.0
-homepage: https://github.com/edunatalec/encrypt-env
 repository: https://github.com/edunatalec/encrypt-env
-issue_tracker: https://github.com/edunatalec/encrypt-env/issues
 
 environment:
   sdk: '>=3.0.0 <4.0.0'
