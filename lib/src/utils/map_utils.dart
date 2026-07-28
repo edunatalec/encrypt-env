@@ -3,7 +3,7 @@ import 'dart:convert';
 import 'package:yaml/yaml.dart';
 
 /// Extension providing additional utilities for `Map` objects.
-extension MapExtenstion on Map {
+extension MapExtenstion on Map<String, dynamic> {
   /// Merges the current map with another [map].
   ///
   /// - If both maps contain the same key and the value is a `Map`,

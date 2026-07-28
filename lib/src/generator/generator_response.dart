@@ -3,6 +3,13 @@
 /// Contains the generated environment details and the file paths where
 /// the generated files were saved.
 class GeneratorResponse {
+  /// Creates a [GeneratorResponse] instance.
+  GeneratorResponse({
+    required this.environment,
+    required this.path,
+    this.testPath,
+  });
+
   /// The formatted environment data as a string.
   final String environment;
 
@@ -13,11 +20,4 @@ class GeneratorResponse {
   ///
   /// Null if test generation was disabled.
   final String? testPath;
-
-  /// Creates a [GeneratorResponse] instance.
-  GeneratorResponse({
-    required this.environment,
-    required this.path,
-    this.testPath,
-  });
 }

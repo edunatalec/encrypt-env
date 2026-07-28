@@ -4,12 +4,12 @@ import 'package:mason_logger/mason_logger.dart';
 
 /// A command that generates a random AES-256 key in base64 format.
 class KeygenCommand extends Command<int> {
-  final Logger _logger;
-
   /// Creates a new [KeygenCommand] instance.
   KeygenCommand({
     required Logger logger,
   }) : _logger = logger;
+
+  final Logger _logger;
 
   @override
   String get name => 'keygen';

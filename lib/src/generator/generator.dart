@@ -9,6 +9,15 @@ import 'test_builder.dart';
 /// Orchestrates the generation of an obfuscated Dart file
 /// from YAML configuration.
 class Generator {
+  /// Creates a new [Generator] instance.
+  const Generator({
+    required this.configReader,
+    required this.codeBuilder,
+    this.testBuilder,
+    required this.outDir,
+    required this.outFile,
+  });
+
   /// The configuration reader for loading YAML files.
   final ConfigReader configReader;
 
@@ -23,15 +32,6 @@ class Generator {
 
   /// The output file name (without extension).
   final String outFile;
-
-  /// Creates a new [Generator] instance.
-  const Generator({
-    required this.configReader,
-    required this.codeBuilder,
-    this.testBuilder,
-    required this.outDir,
-    required this.outFile,
-  });
 
   /// Reads configuration, builds the Dart source, and writes the output file.
   Future<GeneratorResponse> run() async {

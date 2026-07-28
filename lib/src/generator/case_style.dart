@@ -17,13 +17,13 @@ enum CaseStyle {
   /// Example: `my_variable_name`
   snakeCase('sc');
 
+  /// Creates a [CaseStyle] with the associated short [code].
+  const CaseStyle(this.code);
+
   /// The short identifier for the format.
   ///
   /// Used when specifying the format option in CLI.
   final String code;
-
-  /// Creates a [CaseStyle] with the associated short [code].
-  const CaseStyle(this.code);
 
   /// Formats [text] according to this case style.
   ///

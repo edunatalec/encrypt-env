@@ -95,7 +95,9 @@ void main() {
   group('decodeFunctionSource', () {
     test('contains EncryptEnv class', () {
       expect(
-          strategy.decodeFunctionSource, contains('sealed class EncryptEnv'));
+        strategy.decodeFunctionSource,
+        contains('sealed class EncryptEnv'),
+      );
     });
 
     test('contains static init function', () {

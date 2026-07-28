@@ -61,7 +61,7 @@ void main() {
 
       final data = await reader.read();
       expect(data['headers'], isA<Map>());
-      expect(data['headers']['api_key'], 'abc123');
+      expect((data['headers'] as Map)['api_key'], 'abc123');
     });
 
     test('throws on missing file', () async {
@@ -70,7 +70,7 @@ void main() {
         configName: 'nonexistent',
       );
 
-      expect(() => reader.read(), throwsA(isA<String>()));
+      expect(reader.read, throwsA(isA<FormatException>()));
     });
 
     test('reads a .yml file', () async {
@@ -115,7 +115,7 @@ void main() {
 
       final data = await reader.read();
       expect(data['headers'], isA<Map>());
-      expect(data['headers']['api_key'], 'abc123');
+      expect((data['headers'] as Map)['api_key'], 'abc123');
     });
 
     test('.yaml takes precedence over .yml and .json', () async {
@@ -231,15 +231,21 @@ database:
       expect(data['production'], true);
       expect(data['max_retries'], 3);
       expect(data['timeout'], 10.0);
-      expect(data['headers']['content_type'], 'application/json');
-      expect(data['headers']['api_key'], 'prod_key_abc');
-      expect(data['headers']['auth']['token_prefix'], 'Bearer');
-      expect(data['headers']['auth']['refresh_enabled'], false);
-      expect(data['database']['host'], 'db.production.com');
-      expect(data['database']['port'], 5432);
-      expect(data['database']['ssl'], true);
-      expect(data['database']['pool']['min'], 5);
-      expect(data['database']['pool']['max'], 50);
+      expect((data['headers'] as Map)['content_type'], 'application/json');
+      expect((data['headers'] as Map)['api_key'], 'prod_key_abc');
+      expect(
+        ((data['headers'] as Map)['auth'] as Map)['token_prefix'],
+        'Bearer',
+      );
+      expect(
+        ((data['headers'] as Map)['auth'] as Map)['refresh_enabled'],
+        false,
+      );
+      expect((data['database'] as Map)['host'], 'db.production.com');
+      expect((data['database'] as Map)['port'], 5432);
+      expect((data['database'] as Map)['ssl'], true);
+      expect(((data['database'] as Map)['pool'] as Map)['min'], 5);
+      expect(((data['database'] as Map)['pool'] as Map)['max'], 50);
     });
 
     test('merges base YML with env YAML (complex config)', () async {
@@ -290,15 +296,26 @@ cache:
       expect(data['log_level'], 'warn');
       expect(data['max_connections'], 100);
       expect(data['rate_limit'], 120.5);
-      expect(data['features']['dark_mode'], true);
-      expect(data['features']['notifications'], true);
-      expect(data['features']['analytics']['enabled'], true);
-      expect(data['features']['analytics']['provider'], 'firebase');
-      expect(data['features']['analytics']['tracking']['events'], true);
-      expect(data['features']['analytics']['tracking']['crashes'], true);
-      expect(data['cache']['enabled'], true);
-      expect(data['cache']['ttl'], 1800);
-      expect(data['cache']['strategy'], 'lru');
+      expect((data['features'] as Map)['dark_mode'], true);
+      expect((data['features'] as Map)['notifications'], true);
+      expect(((data['features'] as Map)['analytics'] as Map)['enabled'], true);
+      expect(
+        ((data['features'] as Map)['analytics'] as Map)['provider'],
+        'firebase',
+      );
+      expect(
+        (((data['features'] as Map)['analytics'] as Map)['tracking']
+            as Map)['events'],
+        true,
+      );
+      expect(
+        (((data['features'] as Map)['analytics'] as Map)['tracking']
+            as Map)['crashes'],
+        true,
+      );
+      expect((data['cache'] as Map)['enabled'], true);
+      expect((data['cache'] as Map)['ttl'], 1800);
+      expect((data['cache'] as Map)['strategy'], 'lru');
     });
 
     test('merges base JSON with env JSON (complex config)', () async {
@@ -362,16 +379,28 @@ cache:
       expect(data['ws_url'], 'wss://api.example.com');
       expect(data['secure'], true);
       expect(data['retry_delay'], 5.0);
-      expect(data['auth']['provider'], 'oauth2');
-      expect(data['auth']['session_ttl'], 3600);
-      expect(data['auth']['oauth']['client_id'], 'prod_client_xyz');
-      expect(data['auth']['oauth']['scopes'], 'read write admin');
-      expect(data['auth']['oauth']['redirect']['url'],
-          'https://app.example.com/callback');
-      expect(data['auth']['oauth']['redirect']['auto_close'], false);
-      expect(data['storage']['type'], 's3');
-      expect(data['storage']['max_size'], 10485760);
-      expect(data['storage']['encryption'], true);
+      expect((data['auth'] as Map)['provider'], 'oauth2');
+      expect((data['auth'] as Map)['session_ttl'], 3600);
+      expect(
+        ((data['auth'] as Map)['oauth'] as Map)['client_id'],
+        'prod_client_xyz',
+      );
+      expect(
+        ((data['auth'] as Map)['oauth'] as Map)['scopes'],
+        'read write admin',
+      );
+      expect(
+        (((data['auth'] as Map)['oauth'] as Map)['redirect'] as Map)['url'],
+        'https://app.example.com/callback',
+      );
+      expect(
+        (((data['auth'] as Map)['oauth'] as Map)['redirect']
+            as Map)['auto_close'],
+        false,
+      );
+      expect((data['storage'] as Map)['type'], 's3');
+      expect((data['storage'] as Map)['max_size'], 10485760);
+      expect((data['storage'] as Map)['encryption'], true);
     });
 
     test('merges base YML with env JSON (complex config)', () async {
@@ -430,18 +459,34 @@ logging:
       expect(data['enabled'], true);
       expect(data['version'], 43);
       expect(data['threshold'], 0.95);
-      expect(data['gateway']['provider'], 'stripe');
-      expect(data['gateway']['sandbox'], false);
-      expect(data['gateway']['credentials']['public_key'], 'pk_live_abc');
-      expect(data['gateway']['credentials']['secret_key'], 'sk_live_def');
-      expect(data['gateway']['credentials']['webhook']['url'],
-          'https://api.example.com/webhook');
-      expect(data['gateway']['credentials']['webhook']['secret'],
-          'whsec_live_xyz');
-      expect(data['gateway']['credentials']['webhook']['retries'], 5);
-      expect(data['logging']['level'], 'error');
-      expect(data['logging']['output'], 'cloudwatch');
-      expect(data['logging']['structured'], true);
+      expect((data['gateway'] as Map)['provider'], 'stripe');
+      expect((data['gateway'] as Map)['sandbox'], false);
+      expect(
+        ((data['gateway'] as Map)['credentials'] as Map)['public_key'],
+        'pk_live_abc',
+      );
+      expect(
+        ((data['gateway'] as Map)['credentials'] as Map)['secret_key'],
+        'sk_live_def',
+      );
+      expect(
+        (((data['gateway'] as Map)['credentials'] as Map)['webhook']
+            as Map)['url'],
+        'https://api.example.com/webhook',
+      );
+      expect(
+        (((data['gateway'] as Map)['credentials'] as Map)['webhook']
+            as Map)['secret'],
+        'whsec_live_xyz',
+      );
+      expect(
+        (((data['gateway'] as Map)['credentials'] as Map)['webhook']
+            as Map)['retries'],
+        5,
+      );
+      expect((data['logging'] as Map)['level'], 'error');
+      expect((data['logging'] as Map)['output'], 'cloudwatch');
+      expect((data['logging'] as Map)['structured'], true);
     });
 
     test('throws on JSON array config', () async {
@@ -454,7 +499,7 @@ logging:
         configName: 'environment',
       );
 
-      expect(() => reader.read(), throwsA(isA<String>()));
+      expect(reader.read, throwsA(isA<FormatException>()));
     });
 
     test('error message lists all tried paths', () async {
@@ -467,7 +512,7 @@ logging:
         await reader.read();
         fail('Should have thrown');
       } catch (e) {
-        final error = e as String;
+        final error = (e as FormatException).message;
         expect(error, contains('.yaml'));
         expect(error, contains('.yml'));
         expect(error, contains('.json'));

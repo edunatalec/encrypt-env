@@ -26,8 +26,6 @@ const _styleOptions = {
 /// A command that generates an obfuscated or encrypted Dart file
 /// based on a YAML configuration.
 class GenerateCommand extends Command<int> {
-  final Logger _logger;
-
   /// Creates a new [GenerateCommand] instance.
   GenerateCommand({
     required Logger logger,
@@ -85,6 +83,7 @@ class GenerateCommand extends Command<int> {
         help: 'Generate a test file alongside the Dart file',
       );
   }
+  final Logger _logger;
 
   @override
   String get name => 'gen';
@@ -133,10 +132,12 @@ class GenerateCommand extends Command<int> {
         'out-dir',
         'Output directory for generated Dart file:',
       );
+
       final outFile = _resolveOption(
         'out-file',
         'Output file name (without .dart):',
       );
+
       final generateTest = _resolveTest();
 
       TestBuilder? testBuilder;

@@ -9,6 +9,7 @@ String decode(List<int> encoded, List<int> salt) {
     encoded.length,
     (i) => encoded[i] ^ dk[i % dk.length],
   );
+
   final p = generatePermutation(encoded.length, seedFromSalt(salt));
   final us = List.generate(encoded.length, (i) => u2[p[i]]);
   return String.fromCharCodes(

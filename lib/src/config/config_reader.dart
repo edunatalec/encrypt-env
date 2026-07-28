@@ -7,6 +7,13 @@ import '../utils/map_utils.dart';
 
 /// Reads and merges configuration files (YAML or JSON).
 class ConfigReader {
+  /// Creates a new [ConfigReader] instance.
+  const ConfigReader({
+    required this.folderName,
+    required this.configName,
+    this.env,
+  });
+
   static const _supportedExtensions = ['.yaml', '.yml', '.json'];
 
   /// The folder where the config file is located.
@@ -17,13 +24,6 @@ class ConfigReader {
 
   /// The target environment (optional).
   final String? env;
-
-  /// Creates a new [ConfigReader] instance.
-  const ConfigReader({
-    required this.folderName,
-    required this.configName,
-    this.env,
-  });
 
   /// Reads the base config file and optionally merges with an
   /// environment-specific file.
@@ -37,9 +37,13 @@ class ConfigReader {
 
       return data.merge(envData);
     } catch (e) {
-      throw 'Invalid configuration: $e\n'
-          'For more details, see the documentation at '
-          'https://pub.dev/packages/encrypt_env.';
+      final String reason = e is FormatException ? e.message : '$e';
+
+      throw FormatException(
+        'Invalid configuration: $reason\n'
+        'For more details, see the documentation at '
+        'https://pub.dev/packages/encrypt_env.',
+      );
     }
   }
 
@@ -61,7 +65,7 @@ class ConfigReader {
               ', ',
             );
 
-    throw 'No config file found. Looked for: $tried';
+    throw FormatException('No config file found. Looked for: $tried');
   }
 
   Map<String, dynamic> _parse(String content, String extension) {
@@ -70,10 +74,10 @@ class ConfigReader {
 
       if (decoded is Map<String, dynamic>) return decoded;
 
-      throw 'JSON config must be a top-level object';
+      throw const FormatException('JSON config must be a top-level object');
     }
 
-    final YamlMap data = loadYaml(content);
+    final data = loadYaml(content) as YamlMap;
 
     return data.convertToMap();
   }

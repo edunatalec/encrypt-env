@@ -4,17 +4,17 @@ import 'case_style.dart';
 
 /// Builds the generated Dart source file from environment data.
 class CodeBuilder {
-  /// The case style for getter names.
-  final CaseStyle caseStyle;
-
-  /// The obfuscation strategy used to encode values.
-  final ObfuscationStrategy strategy;
-
   /// Creates a new [CodeBuilder] instance.
   const CodeBuilder({
     required this.caseStyle,
     required this.strategy,
   });
+
+  /// The case style for getter names.
+  final CaseStyle caseStyle;
+
+  /// The obfuscation strategy used to encode values.
+  final ObfuscationStrategy strategy;
 
   /// Builds the complete Dart source from [data].
   String build(Map<String, dynamic> data) {

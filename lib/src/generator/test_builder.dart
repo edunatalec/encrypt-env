@@ -4,6 +4,14 @@ import 'case_style.dart';
 
 /// Builds a test file for the generated Dart source.
 class TestBuilder {
+  /// Creates a new [TestBuilder] instance.
+  const TestBuilder({
+    required this.caseStyle,
+    required this.strategy,
+    required this.importPath,
+    this.flutter = false,
+  });
+
   /// The case style for getter names.
   final CaseStyle caseStyle;
 
@@ -15,14 +23,6 @@ class TestBuilder {
 
   /// Whether to use `flutter_test` instead of `test`.
   final bool flutter;
-
-  /// Creates a new [TestBuilder] instance.
-  const TestBuilder({
-    required this.caseStyle,
-    required this.strategy,
-    required this.importPath,
-    this.flutter = false,
-  });
 
   /// Builds the complete test source from [data].
   String build(Map<String, dynamic> data) {

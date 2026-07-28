@@ -82,11 +82,14 @@ void main() {
         importPath: 'package:x/x.dart',
         flutter: true,
       );
+
       final result = flutterBuilder.build({
         'env': {'k': 'v'},
       });
       expect(
-          result, contains("import 'package:flutter_test/flutter_test.dart';"));
+        result,
+        contains("import 'package:flutter_test/flutter_test.dart';"),
+      );
     });
 
     test('wraps each top-level key in its own group', () {

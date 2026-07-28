@@ -34,8 +34,10 @@ void main() {
       final result = builder.build({
         'environment': {'key': 'value'},
       });
-      expect(result,
-          contains('/* ******************************************** */'));
+      expect(
+        result,
+        contains('/* ******************************************** */'),
+      );
     });
 
     test('contains decode function from strategy', () {
@@ -194,6 +196,7 @@ void main() {
         caseStyle: CaseStyle.snakeCase,
         strategy: XorStrategy(),
       );
+
       final result = b.build({
         'env': {'apiBaseUrl': 'x'},
       });
@@ -205,6 +208,7 @@ void main() {
         caseStyle: CaseStyle.screamingSnakeCase,
         strategy: XorStrategy(),
       );
+
       final result = b.build({
         'env': {'apiBaseUrl': 'x'},
       });
@@ -218,6 +222,7 @@ void main() {
         caseStyle: CaseStyle.camelCase,
         strategy: XorStrategy(),
       );
+
       final result = b.build({
         'env': {'base_url': 'http://localhost'},
       });
@@ -229,6 +234,7 @@ void main() {
         caseStyle: CaseStyle.snakeCase,
         strategy: XorStrategy(),
       );
+
       final result = b.build({
         'env': {'base_url': 'http://localhost'},
       });
@@ -240,6 +246,7 @@ void main() {
         caseStyle: CaseStyle.screamingSnakeCase,
         strategy: XorStrategy(),
       );
+
       final result = b.build({
         'env': {'base_url': 'http://localhost'},
       });
