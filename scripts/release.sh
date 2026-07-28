@@ -12,6 +12,9 @@ step() {
 step "Installing dependencies"
 dart pub get
 
+step "Generating version"
+scripts/generate_version.sh
+
 step "Running tests"
 dart test
 
@@ -25,9 +28,6 @@ if ! grep -q "Points: 160/160" <<<"$PANA_OUT"; then
   echo "❌ Aborting release: pana score is below 160/160. Fix the issues above."
   exit 1
 fi
-
-step "Generating version"
-dart run build_runner build --delete-conflicting-outputs
 
 VERSION=$(grep '^version:' pubspec.yaml | awk '{print $2}')
 
