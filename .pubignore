@@ -28,7 +28,6 @@ CLAUDE.md
 scripts/
 docs/
 analysis_options.yaml
-CONTRIBUTING.md
 .github/
 
 .fvm/
