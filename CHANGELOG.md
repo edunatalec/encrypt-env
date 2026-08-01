@@ -1,5 +1,13 @@
 # Changelog
 
+## [4.1.0] - 2026-08-01
+
+### Changed
+
+- SDK floor raised from `>=3.0.0 <4.0.0` to `^3.8.0`. The old range was never installable below 3.8: no `fortis ^0.3.0` release supports an older SDK, so `dart pub global activate encrypt_env` failed at resolution for part of the range it claimed to support
+- API reference: symbols cited in prose are now links, and the library doc states what the tool generates instead of only pointing at the README.
+- README follows the skeleton shared by the published packages: `## Contents` lists only top-level sections and only what comes after it, `## Why encrypt_env` states the case for the tool, and `## Example` points at the config templates.
+
 ## [4.0.1] - 2026-07-28
 
 ### Changed

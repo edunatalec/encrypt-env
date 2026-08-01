@@ -25,7 +25,7 @@ Or pin it per project, so everyone on the team generates with the same version:
 
 ```yaml
 dev_dependencies:
-  encrypt_env: ^4.0.1
+  encrypt_env: ^4.1.0
 ```
 
 ```sh
