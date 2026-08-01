@@ -474,8 +474,8 @@ encrypt_env gen --no-test
 
 Detailed documentation about how each mode works:
 
-- [XOR obfuscation](https://github.com/edunatalec/encrypt-env/tree/master/docs/xor-obfuscation) — [English](https://github.com/edunatalec/encrypt-env/blob/master/docs/xor-obfuscation/en.md) | [Português](https://github.com/edunatalec/encrypt-env/blob/master/docs/xor-obfuscation/pt-br.md) | [Español](https://github.com/edunatalec/encrypt-env/blob/master/docs/xor-obfuscation/es.md)
-- [AES-256 encryption](https://github.com/edunatalec/encrypt-env/tree/master/docs/aes-encryption) — [English](https://github.com/edunatalec/encrypt-env/blob/master/docs/aes-encryption/en.md) | [Português](https://github.com/edunatalec/encrypt-env/blob/master/docs/aes-encryption/pt-br.md) | [Español](https://github.com/edunatalec/encrypt-env/blob/master/docs/aes-encryption/es.md)
+- [XOR obfuscation](https://github.com/edunatalec/encrypt-env/tree/master/guides/xor-obfuscation) — [English](https://github.com/edunatalec/encrypt-env/blob/master/guides/xor-obfuscation/en.md) | [Português](https://github.com/edunatalec/encrypt-env/blob/master/guides/xor-obfuscation/pt-br.md) | [Español](https://github.com/edunatalec/encrypt-env/blob/master/guides/xor-obfuscation/es.md)
+- [AES-256 encryption](https://github.com/edunatalec/encrypt-env/tree/master/guides/aes-encryption) — [English](https://github.com/edunatalec/encrypt-env/blob/master/guides/aes-encryption/en.md) | [Português](https://github.com/edunatalec/encrypt-env/blob/master/guides/aes-encryption/pt-br.md) | [Español](https://github.com/edunatalec/encrypt-env/blob/master/guides/aes-encryption/es.md)
 
 ## Help
 

@@ -12,6 +12,7 @@
 - API reference: symbols cited in prose are now links, and the library doc states what the tool generates instead of only pointing at the README.
 - README follows the skeleton shared by the published packages: `## Contents` lists only top-level sections and only what comes after it, `## Why encrypt_env` states the case for the tool, and `## Example` points at the config templates.
 - README gained a `## Contributing` section, and links to repository files are now absolute. A relative link is rewritten to GitHub on the package page but left untouched in the generated API reference, where it resolved to a 404.
+- The multilingual guides moved from `docs/` to `guides/`, so the README links point there now. A published package does not carry `docs/`, and the folder sat one letter away from dartdoc's `doc/`, which holds the category pages.
 
 ## [4.0.1] - 2026-07-28
 

@@ -26,7 +26,7 @@ CLAUDE.md
 .claude/
 .superpowers/
 scripts/
-docs/
+guides/
 analysis_options.yaml
 .github/
 
