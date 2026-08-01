@@ -15,26 +15,28 @@ void main() {
     });
 
     test('merges nested maps recursively', () {
-      final result = {
-        'a': {'b': 1, 'c': 2},
-      }.merge({
-        'a': {'d': 3},
-      });
+      final result =
+          {
+            'a': {'b': 1, 'c': 2},
+          }.merge({
+            'a': {'d': 3},
+          });
       expect(result, {
         'a': {'b': 1, 'c': 2, 'd': 3},
       });
     });
 
     test('handles deeply nested maps', () {
-      final result = {
-        'a': {
-          'b': {'c': 1},
-        },
-      }.merge({
-        'a': {
-          'b': {'d': 2},
-        },
-      });
+      final result =
+          {
+            'a': {
+              'b': {'c': 1},
+            },
+          }.merge({
+            'a': {
+              'b': {'d': 2},
+            },
+          });
       expect(result, {
         'a': {
           'b': {'c': 1, 'd': 2},
@@ -47,18 +49,23 @@ void main() {
       expect({'a': 1}.merge(<String, dynamic>{}), {'a': 1});
     });
 
-    test('throws FormatException when base is primitive and override is Map',
-        () {
-      expect(
-        () => <String, dynamic>{'port': 3000}.merge({
-          'port': <String, dynamic>{'host': 'localhost'},
-        }),
-        throwsA(
-          isA<FormatException>()
-              .having((e) => e.message, 'message', contains('port')),
-        ),
-      );
-    });
+    test(
+      'throws FormatException when base is primitive and override is Map',
+      () {
+        expect(
+          () => <String, dynamic>{'port': 3000}.merge({
+            'port': <String, dynamic>{'host': 'localhost'},
+          }),
+          throwsA(
+            isA<FormatException>().having(
+              (e) => e.message,
+              'message',
+              contains('port'),
+            ),
+          ),
+        );
+      },
+    );
   });
 
   group('prettify', () {

@@ -23,9 +23,9 @@ void main() {
 
   group('run', () {
     test('creates the output Dart file', () async {
-      File('${tempDir.path}/environment.yaml').writeAsStringSync(
-        'app:\n  base_url: http://localhost\n  port: 3000',
-      );
+      File(
+        '${tempDir.path}/environment.yaml',
+      ).writeAsStringSync('app:\n  base_url: http://localhost\n  port: 3000');
 
       final generator = Generator(
         configReader: ConfigReader(
@@ -47,9 +47,9 @@ void main() {
     });
 
     test('generated file contains expected class', () async {
-      File('${tempDir.path}/environment.yaml').writeAsStringSync(
-        'app:\n  base_url: http://localhost\n  debug: true',
-      );
+      File(
+        '${tempDir.path}/environment.yaml',
+      ).writeAsStringSync('app:\n  base_url: http://localhost\n  debug: true');
 
       final generator = Generator(
         configReader: ConfigReader(
@@ -66,17 +66,18 @@ void main() {
 
       await generator.run();
 
-      final content =
-          File('${outDir.path}/environment.dart').readAsStringSync();
+      final content = File(
+        '${outDir.path}/environment.dart',
+      ).readAsStringSync();
       expect(content, contains('sealed class App'));
       expect(content, contains('static String get baseUrl'));
       expect(content, contains('static bool get debug'));
     });
 
     test('response environment contains prettified JSON', () async {
-      File('${tempDir.path}/environment.yaml').writeAsStringSync(
-        'config:\n  name: test\n  value: 42',
-      );
+      File(
+        '${tempDir.path}/environment.yaml',
+      ).writeAsStringSync('config:\n  name: test\n  value: 42');
 
       final generator = Generator(
         configReader: ConfigReader(
@@ -98,9 +99,9 @@ void main() {
     });
 
     test('writes a test file when testBuilder is provided', () async {
-      File('${tempDir.path}/environment.yaml').writeAsStringSync(
-        'app:\n  base_url: http://localhost\n  port: 3000',
-      );
+      File(
+        '${tempDir.path}/environment.yaml',
+      ).writeAsStringSync('app:\n  base_url: http://localhost\n  port: 3000');
 
       // Generator writes the test file at a RELATIVE `test/<outFile>_test.dart`
       // path (into the project CWD); use a unique name to avoid clobbering.
@@ -147,9 +148,9 @@ void main() {
     });
 
     test('does not run dart format on the generated main file', () async {
-      File('${tempDir.path}/environment.yaml').writeAsStringSync(
-        'app:\n  base_url: http://localhost\n  port: 3000',
-      );
+      File(
+        '${tempDir.path}/environment.yaml',
+      ).writeAsStringSync('app:\n  base_url: http://localhost\n  port: 3000');
 
       final generator = Generator(
         configReader: ConfigReader(
@@ -168,15 +169,16 @@ void main() {
 
       // CodeBuilder emits tab-indented source; `dart format` would replace
       // tabs with spaces, so the presence of tabs proves no formatting ran.
-      final written =
-          File('${outDir.path}/environment.dart').readAsStringSync();
+      final written = File(
+        '${outDir.path}/environment.dart',
+      ).readAsStringSync();
       expect(written, contains('\t'));
     });
 
     test('does not write a test file when testBuilder is null', () async {
-      File('${tempDir.path}/environment.yaml').writeAsStringSync(
-        'app:\n  base_url: http://localhost',
-      );
+      File(
+        '${tempDir.path}/environment.yaml',
+      ).writeAsStringSync('app:\n  base_url: http://localhost');
 
       final generator = Generator(
         configReader: ConfigReader(
@@ -197,12 +199,12 @@ void main() {
     });
 
     test('works with env merging', () async {
-      File('${tempDir.path}/environment.yaml').writeAsStringSync(
-        'app:\n  url: http://localhost\n  port: 3000',
-      );
-      File('${tempDir.path}/prod_environment.yaml').writeAsStringSync(
-        'app:\n  url: https://api.production.com',
-      );
+      File(
+        '${tempDir.path}/environment.yaml',
+      ).writeAsStringSync('app:\n  url: http://localhost\n  port: 3000');
+      File(
+        '${tempDir.path}/prod_environment.yaml',
+      ).writeAsStringSync('app:\n  url: https://api.production.com');
 
       final generator = Generator(
         configReader: ConfigReader(

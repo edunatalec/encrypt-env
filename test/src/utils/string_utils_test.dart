@@ -38,10 +38,7 @@ void main() {
     });
 
     test('handles chaotic mix of separators and casings', () {
-      expect(
-        'mixed_camelCase-stuff'.toPascalCase(),
-        'MixedCamelCaseStuff',
-      );
+      expect('mixed_camelCase-stuff'.toPascalCase(), 'MixedCamelCaseStuff');
       expect('SCREAM_CASE'.toPascalCase(), 'ScreamCase');
       expect('with space'.toPascalCase(), 'WithSpace');
       expect('KEY-with_mix space'.toPascalCase(), 'KeyWithMixSpace');
@@ -84,10 +81,7 @@ void main() {
     });
 
     test('handles chaotic mix of separators and casings', () {
-      expect(
-        'mixed_camelCase-stuff'.toCamelCase(),
-        'mixedCamelCaseStuff',
-      );
+      expect('mixed_camelCase-stuff'.toCamelCase(), 'mixedCamelCaseStuff');
       expect('SCREAM_CASE'.toCamelCase(), 'screamCase');
       expect('with space'.toCamelCase(), 'withSpace');
       expect('KEY-with_mix space'.toCamelCase(), 'keyWithMixSpace');
@@ -138,10 +132,7 @@ void main() {
     });
 
     test('handles chaotic mix of separators and casings', () {
-      expect(
-        'mixed_camelCase-stuff'.toSnakeCase(),
-        'mixed_camel_case_stuff',
-      );
+      expect('mixed_camelCase-stuff'.toSnakeCase(), 'mixed_camel_case_stuff');
       expect('IDLE_timeout'.toSnakeCase(), 'idle_timeout');
       expect('KEY-with_mix space'.toSnakeCase(), 'key_with_mix_space');
     });
@@ -196,10 +187,7 @@ void main() {
         'MIXED_CAMEL_CASE_STUFF',
       );
       expect('IDLE_timeout'.toScreamingSnakeCase(), 'IDLE_TIMEOUT');
-      expect(
-        'KEY-with_mix space'.toScreamingSnakeCase(),
-        'KEY_WITH_MIX_SPACE',
-      );
+      expect('KEY-with_mix space'.toScreamingSnakeCase(), 'KEY_WITH_MIX_SPACE');
     });
   });
 }

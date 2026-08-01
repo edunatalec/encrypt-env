@@ -185,8 +185,11 @@ void main() {
           'environment': {'api_key': null},
         }),
         throwsA(
-          isA<FormatException>()
-              .having((e) => e.message, 'message', contains('api_key')),
+          isA<FormatException>().having(
+            (e) => e.message,
+            'message',
+            contains('api_key'),
+          ),
         ),
       );
     });

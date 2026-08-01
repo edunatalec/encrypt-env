@@ -460,9 +460,7 @@ void main() {
           'camelCase': 'a',
           'kebab-case': 'b',
           'with space': 'c',
-          'level_one': {
-            'INNER-KEBAB': 'd',
-          },
+          'level_one': {'INNER-KEBAB': 'd'},
         },
       });
 
