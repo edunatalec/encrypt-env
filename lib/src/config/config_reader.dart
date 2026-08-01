@@ -60,10 +60,9 @@ class ConfigReader {
       }
     }
 
-    final tried =
-        _supportedExtensions.map((ext) => '$folderName/$baseName$ext').join(
-              ', ',
-            );
+    final tried = _supportedExtensions
+        .map((ext) => '$folderName/$baseName$ext')
+        .join(', ');
 
     throw FormatException('No config file found. Looked for: $tried');
   }

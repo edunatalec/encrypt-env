@@ -34,8 +34,8 @@ enum CaseStyle {
   /// CaseStyle.screamingSnakeCase.format('helloWorld'); // HELLO_WORLD
   /// ```
   String format(String text) => switch (this) {
-        CaseStyle.snakeCase => text.toSnakeCase(),
-        CaseStyle.camelCase => text.toCamelCase(),
-        CaseStyle.screamingSnakeCase => text.toScreamingSnakeCase(),
-      };
+    CaseStyle.snakeCase => text.toSnakeCase(),
+    CaseStyle.camelCase => text.toCamelCase(),
+    CaseStyle.screamingSnakeCase => text.toScreamingSnakeCase(),
+  };
 }

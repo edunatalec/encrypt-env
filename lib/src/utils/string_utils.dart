@@ -21,7 +21,7 @@ extension StringExtension on String {
 
   /// Converts a string to **camelCase** (first letter lowercase, rest PascalCase).
   ///
-  /// - Uses `toPascalCase()` internally and converts the first letter to lowercase.
+  /// - Uses [toPascalCase] internally and converts the first letter to lowercase.
   ///
   /// Example:
   /// ```dart

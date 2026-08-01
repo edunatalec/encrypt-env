@@ -2,11 +2,11 @@ import 'dart:convert';
 
 import 'package:yaml/yaml.dart';
 
-/// Extension providing additional utilities for `Map` objects.
+/// Extension providing additional utilities for [Map] objects.
 extension MapExtenstion on Map<String, dynamic> {
   /// Merges the current map with another [map].
   ///
-  /// - If both maps contain the same key and the value is a `Map`,
+  /// - If both maps contain the same key and the value is a [Map],
   ///   the nested values will also be merged recursively.
   /// - Otherwise, values from [map] override the existing values.
   ///
@@ -76,10 +76,7 @@ extension YamlMapExtension on YamlMap {
     if (value is YamlMap) {
       return Map<String, dynamic>.fromEntries(
         value.entries.map(
-          (entry) => MapEntry(
-            entry.key.toString(),
-            _deepConvert(entry.value),
-          ),
+          (entry) => MapEntry(entry.key.toString(), _deepConvert(entry.value)),
         ),
       );
     } else {

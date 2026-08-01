@@ -27,9 +27,7 @@ const _styleOptions = {
 /// based on a YAML configuration.
 class GenerateCommand extends Command<int> {
   /// Creates a new [GenerateCommand] instance.
-  GenerateCommand({
-    required Logger logger,
-  }) : _logger = logger {
+  GenerateCommand({required Logger logger}) : _logger = logger {
     argParser
       ..addOption(
         'folder',
@@ -106,10 +104,7 @@ class GenerateCommand extends Command<int> {
         (format) => format.code == style,
       );
 
-      final codeBuilder = CodeBuilder(
-        caseStyle: caseStyle,
-        strategy: strategy,
-      );
+      final codeBuilder = CodeBuilder(caseStyle: caseStyle, strategy: strategy);
 
       // Input: where to read the config from
       final configReader = ConfigReader(
@@ -151,8 +146,8 @@ class GenerateCommand extends Command<int> {
           final subPath = outDir.startsWith('lib/')
               ? outDir.substring(4)
               : outDir.startsWith('lib')
-                  ? outDir.substring(3)
-                  : outDir;
+              ? outDir.substring(3)
+              : outDir;
           final prefix = subPath.isEmpty ? '' : '$subPath/';
           importPath = 'package:${pubspec.packageName}/$prefix$outFile.dart';
         } else {
@@ -234,10 +229,7 @@ class GenerateCommand extends Command<int> {
   String _resolveOption(String name, String prompt) {
     if (!_isInteractive) return argResults![name] as String;
 
-    return _logger.prompt(
-      prompt,
-      defaultValue: argResults?.option(name),
-    );
+    return _logger.prompt(prompt, defaultValue: argResults?.option(name));
   }
 
   bool _resolveTest() {

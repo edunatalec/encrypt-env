@@ -10,8 +10,8 @@ import 'obfuscation_strategy.dart';
 class AesStrategy implements ObfuscationStrategy {
   /// Creates an [AesStrategy] with the given base64-encoded [key].
   AesStrategy({required String key})
-      : _key = key,
-        _cipher = Fortis.aes().gcm().cipher(FortisAesKey.fromBase64(key));
+    : _key = key,
+      _cipher = Fortis.aes().gcm().cipher(FortisAesKey.fromBase64(key));
   final String _key;
 
   /// The AES-GCM cipher used for encryption.

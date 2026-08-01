@@ -1,7 +1,7 @@
 import 'dart:math';
 import 'dart:typed_data';
 
-/// Shared cryptographically-secure PRNG. Instantiating `Random.secure()` is
+/// Shared cryptographically-secure PRNG. Instantiating [Random.secure] is
 /// expensive (each call reads from the OS entropy pool), so we reuse one
 /// instance across all encoding operations.
 final Random secureRandom = Random.secure();

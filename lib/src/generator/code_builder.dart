@@ -5,10 +5,7 @@ import 'case_style.dart';
 /// Builds the generated Dart source file from environment data.
 class CodeBuilder {
   /// Creates a new [CodeBuilder] instance.
-  const CodeBuilder({
-    required this.caseStyle,
-    required this.strategy,
-  });
+  const CodeBuilder({required this.caseStyle, required this.strategy});
 
   /// The case style for getter names.
   final CaseStyle caseStyle;
@@ -95,10 +92,7 @@ class CodeBuilder {
       if (entry.value is Map<String, dynamic>) {
         _buildClass(
           file,
-          pathSegments: <String>[
-            ...pathSegments,
-            entry.key.toPascalCase(),
-          ],
+          pathSegments: <String>[...pathSegments, entry.key.toPascalCase()],
           data: entry.value as Map<String, dynamic>,
           isTopLevel: false,
         );
@@ -112,8 +106,10 @@ class CodeBuilder {
     required String childKey,
     required bool isTopLevel,
   }) {
-    final String childClassName =
-        <String>[...parentSegments, childKey.toPascalCase()].join('');
+    final String childClassName = <String>[
+      ...parentSegments,
+      childKey.toPascalCase(),
+    ].join('');
     final String getterName = caseStyle.format(childKey);
     final String prefix = isTopLevel ? 'static ' : '';
 
@@ -148,7 +144,8 @@ class CodeBuilder {
     }
 
     final String prefix = isStatic ? 'static ' : '';
-    final String text = '\t/// ${_formatDocValue(entry.value)}\n'
+    final String text =
+        '\t/// ${_formatDocValue(entry.value)}\n'
         '\t$prefix${entry.value.runtimeType} get $name {\n'
         '$body;\n'
         '\t}\n';
@@ -167,8 +164,9 @@ class CodeBuilder {
       final String decode = strategy.buildMapKeyDecode(encoded);
       final String getterName = caseStyle.format(key);
 
-      final String valueRef =
-          value is Map<String, dynamic> ? '$getterName.toMap()' : getterName;
+      final String valueRef = value is Map<String, dynamic>
+          ? '$getterName.toMap()'
+          : getterName;
       final String comment = value is Map<String, dynamic>
           ? "'$key'"
           : "'$key': ${_formatDocValue(value)}";
