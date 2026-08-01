@@ -81,6 +81,7 @@ encrypt_env gen --style cc --env prod
 - [Documentation](#documentation)
 - [Help](#help)
 - [Example](#example)
+- [Contributing](#contributing)
 - [License](#license)
 
 ## Why encrypt_env
@@ -473,8 +474,8 @@ encrypt_env gen --no-test
 
 Detailed documentation about how each mode works:
 
-- [XOR obfuscation](docs/xor-obfuscation/) — [English](docs/xor-obfuscation/en.md) | [Português](docs/xor-obfuscation/pt-br.md) | [Español](docs/xor-obfuscation/es.md)
-- [AES-256 encryption](docs/aes-encryption/) — [English](docs/aes-encryption/en.md) | [Português](docs/aes-encryption/pt-br.md) | [Español](docs/aes-encryption/es.md)
+- [XOR obfuscation](https://github.com/edunatalec/encrypt-env/tree/master/docs/xor-obfuscation) — [English](https://github.com/edunatalec/encrypt-env/blob/master/docs/xor-obfuscation/en.md) | [Português](https://github.com/edunatalec/encrypt-env/blob/master/docs/xor-obfuscation/pt-br.md) | [Español](https://github.com/edunatalec/encrypt-env/blob/master/docs/xor-obfuscation/es.md)
+- [AES-256 encryption](https://github.com/edunatalec/encrypt-env/tree/master/docs/aes-encryption) — [English](https://github.com/edunatalec/encrypt-env/blob/master/docs/aes-encryption/en.md) | [Português](https://github.com/edunatalec/encrypt-env/blob/master/docs/aes-encryption/pt-br.md) | [Español](https://github.com/edunatalec/encrypt-env/blob/master/docs/aes-encryption/es.md)
 
 ## Help
 
@@ -486,7 +487,7 @@ encrypt_env -h
 
 ## Example
 
-Sample config files and usage templates live in [`example/`](example/) — it is
+Sample config files and usage templates live in [`example/`](https://github.com/edunatalec/encrypt-env/tree/master/example) — it is
 reference material, not a runnable Dart program. Generate from your own config
 with:
 
@@ -494,6 +495,10 @@ with:
 encrypt_env gen
 ```
 
+## Contributing
+
+[CONTRIBUTING.md](https://github.com/edunatalec/encrypt-env/blob/master/CONTRIBUTING.md) is the contract for whoever writes code here: the one command that has to be green before a pull request, what the two CI jobs check, the conventions, and the deliberate gaps a PR should not try to fix.
+
 ## License
 
-MIT — see [LICENSE](LICENSE).
+MIT — see [LICENSE](https://github.com/edunatalec/encrypt-env/blob/master/LICENSE).
