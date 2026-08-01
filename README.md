@@ -1,28 +1,17 @@
-# Encrypt Env
-
 [![pub package](https://img.shields.io/pub/v/encrypt_env.svg)](https://pub.dev/packages/encrypt_env)
 [![package publisher](https://img.shields.io/pub/publisher/encrypt_env.svg)](https://pub.dev/packages/encrypt_env/publisher)
 
 A Dart CLI tool that generates obfuscated or encrypted Dart files from YAML or JSON configuration. It helps you protect API keys, secrets, tokens, and other sensitive data in Flutter and Dart applications.
 
-## Summary
+Client-side protection only: it raises the cost of pulling a secret out of a shipped binary, and never replaces a server-side secret store.
 
-- [Installation](#installation)
-- [Quick start](#quick-start)
-- [Modes](#modes)
-  - [XOR obfuscation](#xor-obfuscation)
-  - [AES-256 encryption](#aes-256-encryption)
-- [Setup](#setup)
-  - [Basic example](#basic-example)
-- [Merging environments](#merging-environments)
-- [JSON configuration](#json-configuration)
-- [Key generation](#key-generation)
-- [Test generation](#test-generation)
-- [Customization](#customization)
-  - [Available flags](#available-flags)
-- [Documentation](#documentation)
-- [Help](#help)
-- [License](#license)
+## Requirements
+
+Dart 3.8 or newer — the SDK that ships with Flutter 3.32:
+
+```sh
+dart --version
+```
 
 ## Installation
 
@@ -30,6 +19,17 @@ Activate globally via Dart:
 
 ```sh
 dart pub global activate encrypt_env
+```
+
+Or pin it per project, so everyone on the team generates with the same version:
+
+```yaml
+dev_dependencies:
+  encrypt_env: ^4.0.1
+```
+
+```sh
+dart run encrypt_env gen
 ```
 
 ## Quick start
@@ -67,6 +67,30 @@ encrypt_env gen --style cc --env prod
 ```
 
 > When any flag is passed, the CLI uses default values for the remaining options without prompting.
+
+## Contents
+
+- [Why encrypt_env](#why-encrypt_env)
+- [Modes](#modes)
+- [Setup](#setup)
+- [Merging environments](#merging-environments)
+- [JSON configuration](#json-configuration)
+- [Key generation](#key-generation)
+- [Test generation](#test-generation)
+- [Customization](#customization)
+- [Documentation](#documentation)
+- [Help](#help)
+- [Example](#example)
+- [License](#license)
+
+## Why encrypt_env
+
+- **No plaintext config in the bundle.** The values reach the binary already obfuscated or encrypted, instead of shipping as a readable asset.
+- **No build step to wire up.** It is a CLI you run when you choose — no `build_runner`, no watcher, no regeneration dance on every edit.
+- **Two modes, one command.** XOR obfuscation, whose generated file has zero external dependencies, or AES-256 when the key must live outside the repository.
+- **Environments that merge.** `dev`, `staging` and `prod` layer over a base file, so a shared value is written once.
+- **YAML or JSON, indifferent.** Every feature behaves the same in both — only the file extension changes.
+- **Tests generated alongside.** The CLI reads `pubspec.yaml` to tell a Flutter project from a Dart one and emits a matching test file for the generated class.
 
 ## Modes
 
@@ -460,6 +484,16 @@ To view all available commands and options:
 encrypt_env -h
 ```
 
+## Example
+
+Sample config files and usage templates live in [`example/`](example/) — it is
+reference material, not a runnable Dart program. Generate from your own config
+with:
+
+```sh
+encrypt_env gen
+```
+
 ## License
 
-MIT License - see [LICENSE](LICENSE) for details.
+MIT — see [LICENSE](LICENSE).
