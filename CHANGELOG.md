@@ -1,5 +1,15 @@
 # Changelog
 
+## [4.2.0] - 2026-09-16
+
+### Fixed
+
+- The generated Dart file now opens with `// dart format off`, so a project that formats its own sources leaves it alone. Without the directive `dart format` rewrote the file it had just generated — tabs became spaces and every hex byte of the encoded payload moved to its own line, taking one vaulto environment from 826 lines to 8,950.
+
+### Changed
+
+- SDK floor raised from `^3.8.0` to `^3.12.0`. `cli_completion` and `pub_updater` both require Dart 3.12 as of their 0.6.0 releases, and staying on 0.5.x meant shipping a CLI whose shell completion and self-update were a major behind. Dart 3.8 through 3.11 no longer resolve.
+
 ## [4.1.0] - 2026-08-01
 
 ### Added
