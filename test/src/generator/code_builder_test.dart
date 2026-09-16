@@ -23,6 +23,21 @@ void main() {
       expect(result, contains('GENERATED CODE - DO NOT MODIFY BY HAND'));
     });
 
+    test('opts the generated file out of dart format', () {
+      final result = builder.build({
+        'environment': {'key': 'value'},
+      });
+      expect(
+        result,
+        startsWith(
+          '/* ******************************************** */\n'
+          '/* -- GENERATED CODE - DO NOT MODIFY BY HAND -- */\n'
+          '/* ******************************************** */\n'
+          '// dart format off\n',
+        ),
+      );
+    });
+
     test('produces sealed class with PascalCase name', () {
       final result = builder.build({
         'my_environment': {'key': 'value'},

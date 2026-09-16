@@ -46,6 +46,34 @@ void main() {
       expect(response.path, '${outDir.path}/environment.dart');
     });
 
+    test('leaves the generated file untouched by dart format', () async {
+      File(
+        '${tempDir.path}/environment.yaml',
+      ).writeAsStringSync('app:\n  base_url: http://localhost\n  port: 3000');
+
+      final generator = Generator(
+        configReader: ConfigReader(
+          folderName: tempDir.path,
+          configName: 'environment',
+        ),
+        codeBuilder: CodeBuilder(
+          caseStyle: CaseStyle.camelCase,
+          strategy: XorStrategy(),
+        ),
+        outDir: outDir.path,
+        outFile: 'environment',
+      );
+
+      await generator.run();
+
+      final File generated = File('${outDir.path}/environment.dart');
+      final String emitted = generated.readAsStringSync();
+
+      await Process.run('dart', <String>['format', generated.path]);
+
+      expect(generated.readAsStringSync(), emitted);
+    });
+
     test('generated file contains expected class', () async {
       File(
         '${tempDir.path}/environment.yaml',

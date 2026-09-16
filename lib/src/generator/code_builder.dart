@@ -28,7 +28,8 @@ class CodeBuilder {
     file.writeln(
       '/* ******************************************** */\n'
       '/* -- GENERATED CODE - DO NOT MODIFY BY HAND -- */\n'
-      '/* ******************************************** */\n',
+      '/* ******************************************** */\n'
+      '// dart format off\n',
     );
 
     if (strategy.imports.isNotEmpty) {
