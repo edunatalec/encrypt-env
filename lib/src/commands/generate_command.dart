@@ -27,7 +27,7 @@ const _styleOptions = {
 /// based on a YAML configuration.
 class GenerateCommand extends Command<int> {
   /// Creates a new [GenerateCommand] instance.
-  GenerateCommand({required Logger logger}) : _logger = logger {
+  GenerateCommand({required this._logger}) {
     argParser
       ..addOption(
         'folder',

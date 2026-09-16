@@ -7,7 +7,7 @@ Client-side protection only: it raises the cost of pulling a secret out of a shi
 
 ## Requirements
 
-Dart 3.8 or newer — the SDK that ships with Flutter 3.32:
+Dart 3.12 or newer — the SDK that ships with Flutter 3.44:
 
 ```sh
 dart --version

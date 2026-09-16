@@ -35,8 +35,9 @@ Two jobs, both on every pull request:
   from `pubspec.yaml`. This job earns less in a Dart-only package than in a Flutter one: the
   Dart SDK annotates `@Since`, so an API newer than the floor already warns on the top and
   the gate already fails. What is left still matters — APIs that carry no annotation,
-  dependency resolution at the floor (`fortis` is what pins it to 3.8, and it is the reason
-  the floor is not lower), and runtime behavior. It costs about two minutes, so it stays.
+  dependency resolution at the floor (`cli_completion` and `pub_updater` are what pin it to
+  3.12, and they are the reason the floor is not lower), and runtime behavior. It costs about
+  two minutes, so it stays.
 
 ## Conventions
 
