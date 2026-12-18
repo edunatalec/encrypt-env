@@ -201,6 +201,12 @@ class GenerateCommand extends Command<int> {
       }
 
       return ExitCode.success.code;
+    } on FortisKeyException catch (error, stackTrace) {
+      _logger
+        ..err('Invalid AES-256 key: ${error.message}')
+        ..detail('$stackTrace');
+
+      return ExitCode.usage.code;
     } on FortisConfigException catch (error, stackTrace) {
       _logger
         ..err('Invalid AES-256 key: ${error.message}')
