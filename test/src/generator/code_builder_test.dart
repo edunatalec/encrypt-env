@@ -357,7 +357,10 @@ void main() {
         docValues: false,
       ).build(data);
 
-      expect(result, contains('\t/// <redacted>\n\tstatic String get secret'));
+      expect(
+        result,
+        contains('\t/// `<redacted>`\n\tstatic String get secret'),
+      );
       expect(result, contains("'secret': <redacted>,"));
       expect(result, contains("'nested': {"));
     });

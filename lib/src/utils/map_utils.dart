@@ -42,6 +42,27 @@ extension MapExtenstion on Map<String, dynamic> {
     return newMap;
   }
 
+  /// Returns a copy of this map with every value replaced by `<redacted>`.
+  ///
+  /// Nested maps keep their keys and are redacted the same way, so the shape
+  /// of the configuration can still be shown without any of its values.
+  ///
+  /// Example:
+  /// ```dart
+  /// final map = {'token': 'abc', 'nested': {'port': 80}};
+  /// print(map.redactValues());
+  /// // {token: <redacted>, nested: {port: <redacted>}}
+  /// ```
+  Map<String, dynamic> redactValues() {
+    return map<String, dynamic>((String key, dynamic value) {
+      final dynamic redacted = value is Map<String, dynamic>
+          ? value.redactValues()
+          : '<redacted>';
+
+      return MapEntry<String, dynamic>(key, redacted);
+    });
+  }
+
   /// Converts the map into a prettified JSON string.
   ///
   /// - Uses a two-space indentation for better readability.

@@ -182,7 +182,14 @@ void main() {
   group('doc values', () {
     const String canary = 'canary-9f3c1a';
     const Map<String, dynamic> data = <String, dynamic>{
-      'env': <String, dynamic>{'secret': canary, 'empty': '', 'port': 4817},
+      'env': <String, dynamic>{
+        'secret': canary,
+        'empty': '',
+        'port': 4817,
+        'ratio': 0.4817,
+        'debug': true,
+        'nested': <String, dynamic>{'token': canary},
+      },
     };
 
     TestBuilder redacted() {
@@ -213,6 +220,9 @@ void main() {
 
       expect(result, contains('expect(Env.secret, isA<String>());'));
       expect(result, contains('expect(Env.port, isA<int>());'));
+      expect(result, contains('expect(Env.ratio, isA<double>());'));
+      expect(result, contains('expect(Env.debug, isA<bool>());'));
+      expect(result, contains('expect(Env.nested.token, isNotEmpty);'));
     });
 
     test('checks a non-empty string is still non-empty after decoding', () {

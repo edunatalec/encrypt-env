@@ -4,7 +4,7 @@
 
 ### Added
 
-- `gen --no-doc-values` keeps every value out of the generated files. The getter docs, the `toMap` doc and the comments inside `toMap` show `<redacted>`, and the generated test checks each getter's type, plus that a non-empty string is still non-empty, instead of comparing it with the value. The default is unchanged: the values stay in the docs, where hovering a getter shows them. The comments never reach the compiled app, but any tool that reads the source does, an AI coding agent included, and it sends what it reads to a model.
+- `gen --no-doc-values` keeps every value out of the generated files and out of the terminal. The getter docs, the `toMap` doc and the comments inside `toMap` show `<redacted>`, the configuration summary the command prints shows the keys with `<redacted>` values, and the generated test checks each getter's type, plus that a non-empty string is still non-empty, instead of comparing it with the value. The default is unchanged: the values stay in the docs, where hovering a getter shows them. The comments never reach the compiled app, but any tool that reads the source does, an AI coding agent included, and it sends what it reads to a model. In `--encrypt` mode the generated test still embeds the AES-256 key; add `--no-test` to keep it out too.
 
 ## [4.2.0] - 2026-09-16
 

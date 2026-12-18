@@ -4,6 +4,7 @@ import 'package:encrypt_env/src/config/config_reader.dart';
 import 'package:encrypt_env/src/generator/case_style.dart';
 import 'package:encrypt_env/src/generator/code_builder.dart';
 import 'package:encrypt_env/src/generator/generator.dart';
+import 'package:encrypt_env/src/generator/generator_response.dart';
 import 'package:encrypt_env/src/generator/test_builder.dart';
 import 'package:encrypt_env/src/strategy/xor_strategy.dart';
 import 'package:test/test.dart';
@@ -125,6 +126,36 @@ void main() {
       expect(response.environment, contains('"name": "test"'));
       expect(response.environment, contains('"value": 42'));
     });
+
+    test(
+      'response environment hides every value when docValues is off',
+      () async {
+        File('${tempDir.path}/environment.yaml').writeAsStringSync(
+          'config:\n  name: canary-9f3c1a\n  value: 4817\n  nested:\n    token: canary-9f3c1a',
+        );
+
+        final Generator generator = Generator(
+          configReader: ConfigReader(
+            folderName: tempDir.path,
+            configName: 'environment',
+          ),
+          codeBuilder: CodeBuilder(
+            caseStyle: CaseStyle.camelCase,
+            strategy: XorStrategy(),
+            docValues: false,
+          ),
+          outDir: outDir.path,
+          outFile: 'environment',
+        );
+
+        final GeneratorResponse response = await generator.run();
+
+        expect(response.environment, isNot(contains('canary-9f3c1a')));
+        expect(response.environment, isNot(contains('4817')));
+        expect(response.environment, contains('"name": "<redacted>"'));
+        expect(response.environment, contains('"token": "<redacted>"'));
+      },
+    );
 
     test('writes a test file when testBuilder is provided', () async {
       File(

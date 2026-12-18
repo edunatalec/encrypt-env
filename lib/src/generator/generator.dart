@@ -54,7 +54,9 @@ class Generator {
     }
 
     return GeneratorResponse(
-      environment: data.prettify(),
+      environment: codeBuilder.docValues
+          ? data.prettify()
+          : data.redactValues().prettify(),
       path: '$outDir/$outFile.dart',
       testPath: testPath,
     );

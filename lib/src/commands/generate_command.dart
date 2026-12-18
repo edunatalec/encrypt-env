@@ -111,7 +111,7 @@ class GenerateCommand extends Command<int> {
         (format) => format.code == style,
       );
 
-      final docValues = _resolveDocValues();
+      final bool docValues = _resolveDocValues();
 
       final codeBuilder = CodeBuilder(
         caseStyle: caseStyle,

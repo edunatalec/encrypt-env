@@ -88,6 +88,26 @@ void main() {
     });
   });
 
+  group('redactValues', () {
+    test('replaces every leaf value and keeps the keys', () {
+      final Map<String, dynamic> result = <String, dynamic>{
+        'secret': 'canary',
+        'port': 4817,
+        'nested': <String, dynamic>{'debug': true},
+      }.redactValues();
+
+      expect(result, <String, dynamic>{
+        'secret': '<redacted>',
+        'port': '<redacted>',
+        'nested': <String, dynamic>{'debug': '<redacted>'},
+      });
+    });
+
+    test('handles empty map', () {
+      expect(<String, dynamic>{}.redactValues(), <String, dynamic>{});
+    });
+  });
+
   group('YamlMapExtension.convertToMap', () {
     test('converts flat YAML', () {
       final yaml = loadYaml('a: 1\nb: hello') as YamlMap;

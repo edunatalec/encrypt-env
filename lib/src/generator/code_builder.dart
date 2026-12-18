@@ -17,9 +17,11 @@ class CodeBuilder {
   /// The obfuscation strategy used to encode values.
   final ObfuscationStrategy strategy;
 
-  /// Whether each value is written in plain text in the doc comments.
+  /// Whether each value is written in plain text in the generated source.
   ///
-  /// When `false`, every value in the docs is replaced by `<redacted>`.
+  /// Covers the doc comment of each getter, the doc of each `toMap` and the
+  /// comment above each entry inside `toMap`. When `false`, every one of them
+  /// shows `<redacted>` instead of the value.
   final bool docValues;
 
   /// Builds the complete Dart source from [data].
@@ -154,8 +156,11 @@ class CodeBuilder {
     }
 
     final String prefix = isStatic ? 'static ' : '';
+    final String doc = docValues
+        ? _formatDocValue(entry.value)
+        : '`<redacted>`';
     final String text =
-        '\t/// ${_formatDocValue(entry.value)}\n'
+        '\t/// $doc\n'
         '\t$prefix${entry.value.runtimeType} get $name {\n'
         '$body;\n'
         '\t}\n';

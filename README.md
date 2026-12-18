@@ -464,7 +464,9 @@ To keep the values out of the generated files:
 encrypt_env gen --no-doc-values
 ```
 
-Every value in the docs becomes `<redacted>`, and the generated test checks each getter's type (and that a non-empty string decodes to a non-empty string) instead of comparing it with the value.
+Every value in the docs becomes `<redacted>`, the summary the command prints in the terminal shows the keys with `<redacted>` values, and the generated test checks each getter's type (and that a non-empty string decodes to a non-empty string) instead of comparing it with the value.
+
+> ⚠ In `--encrypt` mode the generated test still embeds the AES-256 key, and the key decrypts every value in the generated file. Combine `--no-doc-values` with `--no-test` when nothing in the source tree may reveal a value.
 
 ## Customization
 
