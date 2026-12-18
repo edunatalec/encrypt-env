@@ -79,6 +79,13 @@ class GenerateCommand extends Command<int> {
         'test',
         defaultsTo: true,
         help: 'Generate a test file alongside the Dart file',
+      )
+      ..addFlag(
+        'doc-values',
+        defaultsTo: true,
+        help:
+            'Write each value in plain text in the doc comments and the '
+            'test file (--no-doc-values writes <redacted>)',
       );
   }
   final Logger _logger;
@@ -104,7 +111,13 @@ class GenerateCommand extends Command<int> {
         (format) => format.code == style,
       );
 
-      final codeBuilder = CodeBuilder(caseStyle: caseStyle, strategy: strategy);
+      final docValues = _resolveDocValues();
+
+      final codeBuilder = CodeBuilder(
+        caseStyle: caseStyle,
+        strategy: strategy,
+        docValues: docValues,
+      );
 
       // Input: where to read the config from
       final configReader = ConfigReader(
@@ -159,6 +172,7 @@ class GenerateCommand extends Command<int> {
           strategy: strategy,
           importPath: importPath,
           flutter: pubspec.isFlutter,
+          docValues: docValues,
         );
       }
 
@@ -230,6 +244,15 @@ class GenerateCommand extends Command<int> {
     if (!_isInteractive) return argResults![name] as String;
 
     return _logger.prompt(prompt, defaultValue: argResults?.option(name));
+  }
+
+  bool _resolveDocValues() {
+    if (!_isInteractive) return argResults?['doc-values'] == true;
+
+    return _logger.confirm(
+      'Write values in plain text in doc comments and tests?',
+      defaultValue: true,
+    );
   }
 
   bool _resolveTest() {

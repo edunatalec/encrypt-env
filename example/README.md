@@ -43,6 +43,12 @@ encrypt_env gen -e prod
 encrypt_env gen --no-test
 ```
 
+## Keep the values out of the docs and the test
+
+```sh
+encrypt_env gen --no-doc-values
+```
+
 ## Help
 
 ```sh

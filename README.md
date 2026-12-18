@@ -25,7 +25,7 @@ Or pin it per project, so everyone on the team generates with the same version:
 
 ```yaml
 dev_dependencies:
-  encrypt_env: ^4.2.0
+  encrypt_env: ^4.3.0
 ```
 
 ```sh
@@ -454,21 +454,34 @@ encrypt_env gen --no-test
 
 > ⚠ In `--encrypt` mode, the generated test embeds the AES-256 key in plaintext. Do **not** commit it to a public repository — add the test file to `.gitignore` or rotate the key before publishing.
 
+### Values in the docs
+
+By default each getter's doc comment, the `toMap` doc and the generated test carry the value in plain text, so hovering a getter in the IDE shows what it returns. The comments never reach the compiled app, but anything that reads the source does: a search over `lib/`, a shared screen, an AI coding agent that sends what it reads to a model.
+
+To keep the values out of the generated files:
+
+```sh
+encrypt_env gen --no-doc-values
+```
+
+Every value in the docs becomes `<redacted>`, and the generated test checks each getter's type (and that a non-empty string decodes to a non-empty string) instead of comparing it with the value.
+
 ## Customization
 
 ### Available flags
 
-| Flag            | Default       | Description                                                                            |
-| --------------- | ------------- | -------------------------------------------------------------------------------------- |
-| `--folder`      | `environment` | Folder containing your configuration files                                             |
-| `--config`      | `environment` | Base config file name (without extension)                                              |
-| `-e`, `--env`   | _none_        | Environment name to merge (e.g., `dev`, `prod`)                                        |
-| `--out-dir`     | `lib`         | Output directory for the generated Dart file                                           |
-| `--out-file`    | `environment` | Output Dart file name (without `.dart`)                                                |
-| `-s`, `--style` | `cc`          | Getter naming style: `cc` (camelCase), `sc` (snake_case), `ssc` (SCREAMING_SNAKE_CASE) |
-| `--encrypt`     | `false`       | Use AES-256-GCM encryption instead of XOR obfuscation                                  |
-| `-k`, `--key`   | _none_        | Base64 AES-256 key (used with `--encrypt`)                                             |
-| `--[no-]test`   | `true`        | Generate a test file alongside the Dart file                                           |
+| Flag                | Default       | Description                                                                            |
+| ------------------- | ------------- | -------------------------------------------------------------------------------------- |
+| `--folder`          | `environment` | Folder containing your configuration files                                             |
+| `--config`          | `environment` | Base config file name (without extension)                                              |
+| `-e`, `--env`       | _none_        | Environment name to merge (e.g., `dev`, `prod`)                                        |
+| `--out-dir`         | `lib`         | Output directory for the generated Dart file                                           |
+| `--out-file`        | `environment` | Output Dart file name (without `.dart`)                                                |
+| `-s`, `--style`     | `cc`          | Getter naming style: `cc` (camelCase), `sc` (snake_case), `ssc` (SCREAMING_SNAKE_CASE) |
+| `--encrypt`         | `false`       | Use AES-256-GCM encryption instead of XOR obfuscation                                  |
+| `-k`, `--key`       | _none_        | Base64 AES-256 key (used with `--encrypt`)                                             |
+| `--[no-]test`       | `true`        | Generate a test file alongside the Dart file                                           |
+| `--[no-]doc-values` | `true`        | Write each value in plain text in the doc comments and the generated test              |
 
 ## Documentation
 

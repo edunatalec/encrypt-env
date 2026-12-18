@@ -10,6 +10,7 @@ class TestBuilder {
     required this.strategy,
     required this.importPath,
     this.flutter = false,
+    this.docValues = true,
   });
 
   /// The case style for getter names.
@@ -23,6 +24,12 @@ class TestBuilder {
 
   /// Whether to use `flutter_test` instead of `test`.
   final bool flutter;
+
+  /// Whether each test compares a getter with its value in plain text.
+  ///
+  /// When `false`, the tests check only the type of each getter, and that a
+  /// non-empty string is still non-empty, so no value is written in the file.
+  final bool docValues;
 
   /// Builds the complete test source from [data].
   String build(Map<String, dynamic> data) {
@@ -100,6 +107,11 @@ class TestBuilder {
   ) {
     final Type type = value.runtimeType;
 
+    if (!docValues) {
+      _buildRedactedValueTest(file, accessPath, getterName, value);
+      return;
+    }
+
     String expected;
     if (value is String) {
       expected = "'${_escapeDartString(value)}'";
@@ -116,6 +128,24 @@ class TestBuilder {
       file.writeln('      expect($accessPath.$getterName, isA<$type>());');
       file.writeln('    });\n');
     }
+  }
+
+  void _buildRedactedValueTest(
+    StringBuffer file,
+    String accessPath,
+    String getterName,
+    dynamic value,
+  ) {
+    final String access = '$accessPath.$getterName';
+
+    file.writeln("    test('$getterName returns ${value.runtimeType}', () {");
+    file.writeln('      expect($access, isA<${value.runtimeType}>());');
+
+    if (value is String && value.isNotEmpty) {
+      file.writeln('      expect($access, isNotEmpty);');
+    }
+
+    file.writeln('    });\n');
   }
 
   void _buildToMapTest(StringBuffer file, String accessPath) {

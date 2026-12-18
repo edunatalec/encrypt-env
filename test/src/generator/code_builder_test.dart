@@ -320,4 +320,57 @@ void main() {
       expect(result, contains('_cipher.decryptToString'));
     });
   });
+
+  group('doc values', () {
+    const String canary = 'canary-9f3c1a';
+    const Map<String, dynamic> data = <String, dynamic>{
+      'env': <String, dynamic>{
+        'secret': canary,
+        'port': 4817,
+        'nested': <String, dynamic>{'token': canary},
+      },
+    };
+
+    test('writes each value in the docs by default', () {
+      final String result = builder.build(data);
+
+      expect(result, contains("/// '$canary'"));
+      expect(result, contains("'secret': '$canary',"));
+      expect(result, contains('/// 4817'));
+    });
+
+    test('keeps every value out of the source when docValues is off', () {
+      final String result = CodeBuilder(
+        caseStyle: CaseStyle.camelCase,
+        strategy: XorStrategy(),
+        docValues: false,
+      ).build(data);
+
+      expect(result, isNot(contains(canary)));
+      expect(result, isNot(contains('4817')));
+    });
+
+    test('marks each hidden value as redacted', () {
+      final String result = CodeBuilder(
+        caseStyle: CaseStyle.camelCase,
+        strategy: XorStrategy(),
+        docValues: false,
+      ).build(data);
+
+      expect(result, contains('\t/// <redacted>\n\tstatic String get secret'));
+      expect(result, contains("'secret': <redacted>,"));
+      expect(result, contains("'nested': {"));
+    });
+
+    test('keeps the values out with the AES strategy too', () async {
+      final FortisAesKey key = await Fortis.aes().keySize(256).generateKey();
+      final String result = CodeBuilder(
+        caseStyle: CaseStyle.camelCase,
+        strategy: AesStrategy(key: key.toBase64()),
+        docValues: false,
+      ).build(data);
+
+      expect(result, isNot(contains(canary)));
+    });
+  });
 }

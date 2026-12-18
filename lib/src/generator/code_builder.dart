@@ -5,13 +5,22 @@ import 'case_style.dart';
 /// Builds the generated Dart source file from environment data.
 class CodeBuilder {
   /// Creates a new [CodeBuilder] instance.
-  const CodeBuilder({required this.caseStyle, required this.strategy});
+  const CodeBuilder({
+    required this.caseStyle,
+    required this.strategy,
+    this.docValues = true,
+  });
 
   /// The case style for getter names.
   final CaseStyle caseStyle;
 
   /// The obfuscation strategy used to encode values.
   final ObfuscationStrategy strategy;
+
+  /// Whether each value is written in plain text in the doc comments.
+  ///
+  /// When `false`, every value in the docs is replaced by `<redacted>`.
+  final bool docValues;
 
   /// Builds the complete Dart source from [data].
   String build(Map<String, dynamic> data) {
@@ -225,6 +234,7 @@ class CodeBuilder {
   }
 
   String _formatDocValue(dynamic value) {
+    if (!docValues) return '<redacted>';
     if (value is String) return "'$value'";
     return '$value';
   }

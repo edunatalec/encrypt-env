@@ -178,4 +178,48 @@ void main() {
       expect(result, contains('EncryptEnv.init('));
     });
   });
+
+  group('doc values', () {
+    const String canary = 'canary-9f3c1a';
+    const Map<String, dynamic> data = <String, dynamic>{
+      'env': <String, dynamic>{'secret': canary, 'empty': '', 'port': 4817},
+    };
+
+    TestBuilder redacted() {
+      return TestBuilder(
+        caseStyle: CaseStyle.camelCase,
+        strategy: XorStrategy(),
+        importPath: 'package:consumer/environment.dart',
+        docValues: false,
+      );
+    }
+
+    test('compares each getter with its value by default', () {
+      final String result = builder.build(data);
+
+      expect(result, contains("expect(Env.secret, '$canary');"));
+      expect(result, contains('expect(Env.port, 4817);'));
+    });
+
+    test('keeps every value out of the test when docValues is off', () {
+      final String result = redacted().build(data);
+
+      expect(result, isNot(contains(canary)));
+      expect(result, isNot(contains('4817')));
+    });
+
+    test('checks only the type of each getter when docValues is off', () {
+      final String result = redacted().build(data);
+
+      expect(result, contains('expect(Env.secret, isA<String>());'));
+      expect(result, contains('expect(Env.port, isA<int>());'));
+    });
+
+    test('checks a non-empty string is still non-empty after decoding', () {
+      final String result = redacted().build(data);
+
+      expect(result, contains('expect(Env.secret, isNotEmpty);'));
+      expect(result, isNot(contains('expect(Env.empty, isNotEmpty);')));
+    });
+  });
 }
