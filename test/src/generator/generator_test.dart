@@ -127,6 +127,28 @@ void main() {
       expect(response.environment, contains('"value": 42'));
     });
 
+    test('refuses a YAML list and writes no file', () async {
+      File(
+        '${tempDir.path}/environment.yaml',
+      ).writeAsStringSync('app:\n  hosts:\n    - a\n    - b');
+
+      final Generator generator = Generator(
+        configReader: ConfigReader(
+          folderName: tempDir.path,
+          configName: 'environment',
+        ),
+        codeBuilder: CodeBuilder(
+          caseStyle: CaseStyle.camelCase,
+          strategy: XorStrategy(),
+        ),
+        outDir: outDir.path,
+        outFile: 'environment',
+      );
+
+      await expectLater(generator.run(), throwsA(isA<FormatException>()));
+      expect(File('${outDir.path}/environment.dart').existsSync(), isFalse);
+    });
+
     test(
       'response environment hides every value when docValues is off',
       () async {

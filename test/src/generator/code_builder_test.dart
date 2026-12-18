@@ -209,6 +209,23 @@ void main() {
       );
     });
 
+    test('throws FormatException naming the key on a list value', () {
+      expect(
+        () => builder.build(<String, dynamic>{
+          'environment': <String, dynamic>{
+            'hosts': <String>['a', 'b'],
+          },
+        }),
+        throwsA(
+          isA<FormatException>().having(
+            (FormatException e) => e.message,
+            'message',
+            allOf(contains('"hosts"'), contains('list')),
+          ),
+        ),
+      );
+    });
+
     test('generates snake_case getter from camelCase YAML key', () {
       final b = CodeBuilder(
         caseStyle: CaseStyle.snakeCase,

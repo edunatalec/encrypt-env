@@ -143,6 +143,13 @@ class CodeBuilder {
       );
     }
 
+    if (entry.value is List) {
+      throw FormatException(
+        'Config key "${entry.key}" has a list value, which is not supported. '
+        'Use a string/number/boolean value, or a map with one key per item.',
+      );
+    }
+
     final String name = caseStyle.format(entry.key);
     final String encoded = strategy.encode(entry.value.toString());
     String body = strategy.buildGetterBody(encoded);

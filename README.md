@@ -157,6 +157,8 @@ your_project/
 > The CLI auto-detects the file format. Priority order: `.yaml` > `.yml` > `.json`.
 >
 > You can change the folder and file name using `--folder` and `--config` flags.
+>
+> Values can be strings, integers, doubles, booleans and maps, nested at any depth. A `null` or a list stops `gen` with an error that names the key, and no file is written.
 
 ### Basic example
 
@@ -276,7 +278,7 @@ Environment.toMap();            // entire section as a Map<String, dynamic>
 
 Each value has its own unique salt, split into two fragments for additional obscurity. Map keys returned by `toMap()` are also encoded — they are decoded at call time, so the original YAML keys never appear in plaintext in the generated source.
 
-> **About the `///` doc comments showing plaintext values.** The generated source includes per-getter docs (e.g. `/// 'http://localhost:3000'`) and a pretty-printed map dump on each `toMap()` for readability while you work in your IDE. **These comments live only in the source file** — Dart and Flutter strip all comments and DartDoc during AOT/JIT compilation, so they never reach the shipped binary, the obfuscated symbol map, or runtime memory. The values that actually ship are the encoded byte arrays inside each getter body.
+> **About the `///` doc comments showing plaintext values.** The generated source includes per-getter docs (e.g. `/// 'http://localhost:3000'`) and a pretty-printed map dump on each `toMap()` for readability while you work in your IDE. **These comments live only in the source file** — Dart and Flutter strip all comments and DartDoc during AOT/JIT compilation, so they never reach the shipped binary, the obfuscated symbol map, or runtime memory. The values that actually ship are the encoded byte arrays inside each getter body. To keep them out of the source too, see [Values in the docs](#values-in-the-docs).
 
 ## Merging environments
 
