@@ -15,6 +15,7 @@ class _FakeLogger extends Fake implements Logger {
 
   final Map<String, String> _prompts;
   final Map<String, bool> _confirms;
+
   final List<String> output = <String>[];
   final List<String> errors = <String>[];
 
@@ -44,7 +45,7 @@ class _FakeLogger extends Fake implements Logger {
       if (message!.contains(entry.key)) return entry.value;
     }
 
-    return defaultValue == null ? '' : '$defaultValue';
+    throw StateError('unanswered prompt: $message');
   }
 
   @override
@@ -53,7 +54,7 @@ class _FakeLogger extends Fake implements Logger {
       if (message!.contains(entry.key)) return entry.value;
     }
 
-    return defaultValue;
+    throw StateError('unanswered confirm: $message');
   }
 
   @override
@@ -93,7 +94,11 @@ void main() {
     final CommandRunner<int> runner = CommandRunner<int>('encrypt_env', 'test')
       ..addCommand(GenerateCommand(logger: logger));
 
-    return await runner.run(<String>['gen', ...args]) ?? 0;
+    final int? code = await runner.run(<String>['gen', ...args]);
+
+    expect(code, isNotNull);
+
+    return code!;
   }
 
   List<String> pathArgs() {
@@ -231,6 +236,19 @@ void main() {
 
       expect(code, ExitCode.ioError.code);
       expect(logger.errors.join('\n'), contains('"hosts"'));
+      expect(File('$outDir/environment.dart').existsSync(), isFalse);
+    });
+  });
+
+  group('top-level section', () {
+    test('that is not a map exits with io error naming the key', () async {
+      File('$configDir/environment.yaml').writeAsStringSync('app: value\n');
+      final _FakeLogger logger = _FakeLogger();
+
+      final int code = await run(logger, <String>[...pathArgs(), '--no-test']);
+
+      expect(code, ExitCode.ioError.code);
+      expect(logger.errors.join('\n'), contains('"app"'));
       expect(File('$outDir/environment.dart').existsSync(), isFalse);
     });
   });
