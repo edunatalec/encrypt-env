@@ -209,6 +209,24 @@ void main() {
       );
     });
 
+    test('throws FormatException naming a top-level key that is not a map', () {
+      for (final dynamic value in <dynamic>[
+        'value',
+        <String>['a'],
+      ]) {
+        expect(
+          () => builder.build(<String, dynamic>{'app': value}),
+          throwsA(
+            isA<FormatException>().having(
+              (FormatException e) => e.message,
+              'message',
+              contains('"app"'),
+            ),
+          ),
+        );
+      }
+    });
+
     test('throws FormatException naming the key on a list value', () {
       expect(
         () => builder.build(<String, dynamic>{

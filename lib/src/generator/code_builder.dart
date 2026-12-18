@@ -50,6 +50,13 @@ class CodeBuilder {
 
   void _buildBody(StringBuffer file, Map<String, dynamic> data) {
     for (final entry in data.entries) {
+      if (entry.value is! Map<String, dynamic>) {
+        throw FormatException(
+          'Config key "${entry.key}" is at the top level, so it must be a map '
+          'of values (a section), not a single value or a list.',
+        );
+      }
+
       final Map<String, dynamic> sectionData =
           entry.value as Map<String, dynamic>;
 

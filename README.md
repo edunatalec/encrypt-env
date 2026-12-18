@@ -158,7 +158,7 @@ your_project/
 >
 > You can change the folder and file name using `--folder` and `--config` flags.
 >
-> Values can be strings, integers, doubles, booleans and maps, nested at any depth. A `null` or a list stops `gen` with an error that names the key, and no file is written.
+> Every top-level key is a section, a map of values. Values can be strings, integers, doubles, booleans and maps, nested at any depth. A `null`, a list, or a top-level key that is not a map stops `gen` with an error that names the key, and no file is written.
 
 ### Basic example
 

@@ -9,6 +9,7 @@
 ### Fixed
 
 - A list value in the configuration now stops `gen` with an error that names the key, and no file is written. It used to finish with success and generate a `YamlList` getter (`List<dynamic>` from JSON) that called a `parse` that does not exist, so the app that imported the file did not compile.
+- A top-level key that is not a map (a single value or a list) now stops `gen` with an error that names the key. It used to fail with a raw type-cast message that named nothing.
 - An AES key that is not valid base64 now exits with the usage code (64) and an "Invalid AES-256 key" message. It used to exit with the I/O code (74), because the key error `fortis` throws was not the one the command caught.
 
 ## [4.2.0] - 2026-09-16
